@@ -1,0 +1,39 @@
+info:
+  name: Create RCS No - Bob RCSNO
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/patients/7c202020-2020-2020-2020-999999000010/cases"
+  body:
+    type: json
+    data: |-
+      {
+              "assigneeIds": [
+                "510e9db0-800c-4c79-b65e-1291078d9b28"
+              ],
+              "ownerId": "510e9db0-800c-4c79-b65e-1291078d9b28",
+              "priority": false,
+              "statusId": "open",
+              "summaryContent": [
+                {
+                  "children": [
+                    {
+                      "text": "Test"
+                    }
+                  ]
+                }
+              ],
+              "waiting": false,
+              "typeId": "60d72ec3-818d-40ca-abf3-67577e7b3777",
+              "serviceId": "7c101010-1010-1010-1010-100000000003"
+            }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,24 @@
+info:
+  name: delete-location-by-location-id
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/locations/{{DELETE-LOCATION-ID}}"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  variables:
+    - name: DELETE-LOCATION-ID
+      value: 0195e16a-f7da-46d0-a80c-ad57287ee6ea
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

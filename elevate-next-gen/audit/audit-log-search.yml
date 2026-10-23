@@ -1,0 +1,58 @@
+info:
+  name: audit-log-search
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE-URL}}/api/audit/search?orgID={{ORGANISATION-ID}}&fromTimestamp=2026-01-01T00:00:00.000Z&toTimestamp={{TO-TIMESTAMP}}&pageOffset=0&action=ARCHIVE_LOCATION_SUCCESS"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: orgID
+      value: "{{ORGANISATION-ID}}"
+      type: query
+    - name: fromTimestamp
+      value: 2026-01-01T00:00:00.000Z
+      type: query
+    - name: toTimestamp
+      value: "{{TO-TIMESTAMP}}"
+      type: query
+    - name: pageOffset
+      value: "0"
+      type: query
+    - name: action
+      value: ARCHIVE_LOCATION_SUCCESS
+      type: query
+    - name: userID
+      value: 510e9db0-800c-4c79-b65e-1291078d9b28
+      type: query
+      disabled: true
+    - name: correlationID
+      value: ""
+      type: query
+      disabled: true
+    - name: patientID
+      value: ""
+      type: query
+      disabled: true
+    - name: text
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("FROM-TIMESTAMP", new Date());
+        bru.setVar("TO-TIMESTAMP", new Date());
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

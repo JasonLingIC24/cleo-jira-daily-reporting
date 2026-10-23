@@ -1,0 +1,109 @@
+info:
+  name: NHS 111 ITK Message
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE-PRIVATE-URL}}/api/itk/process-message"
+  headers:
+    - name: X-API-KEY
+      value: ItsAnITKSecret!!!
+  body:
+    type: json
+    data: |-
+      {
+        "odsCode": "{{odscode}}",
+        "destinationOdsCode": "{{destination_odscode}}",
+        "dosServiceId": "{{dos_service_id}}",
+        "interaction": "urn:nhs-itk:interaction:primaryNHS111RepeatCallerDocumentSet-v1-0",
+        "messageId": "{{messageId}}",
+        "profileId": "{{profileId}}",
+        "senderIdentity": "urn:nhs-uk:identity:ods:NVE",
+        "sourceOdsCode": "NVE",
+        "trackingId": "{{trackingId}}",  
+        "xmlContent":"<ClinicalDocument xmlns=\"urn:hl7-org:v3\">\n<typeId root=\"2.16.840.1.113883.1.3\" extension=\"POCD_HD000040\"/>\n<id root=\"{{document_guid}}\"/>\n<code code=\"34133-9\" codeSystem=\"2.16.840.1.113883.6.1\" displayName=\"Summary\"/>\n<title>Clinical Document</title>\n<effectiveTime value=\"{{document_timestamp}}\"/>\n\n<recordTarget>\n<patientRole>\n<id extension=\"{{patient_nhs_number}}\" root=\"2.16.840.1.113883.2.1.4.1\"/>\n<patient>\n<name><given>{{patient_given_name}}</given><family>{{patient_family_name}}</family></name>\n<birthTime value=\"{{patient_dob}}\"/>\n<administrativeGenderCode code=\"{{patient_gender_code}}\"/>\n</patient>\n</patientRole>\n</recordTarget>\n\n<component>\n<structuredBody>\n\n<component>\n<section>\n<title>Consultation Summary</title>\n<text>CASE ID: {{document_guid}}</text>\n</section>\n</component>\n\n<component>\n<section>\n<title>ECDS Data</title>\n<text>\n<table border=\"1\">\n<tbody>\n<tr><th>Question</th><th>Answer</th><th>QID</th><th>AID</th></tr>\n<tr><td>Attendance Source</td><td>Referred by self</td><td>999002991000000109</td><td>1991000124105</td></tr>\n<tr><td>Ethnicity</td><td>{{patient_ethnicity}}</td><td>N/A</td><td>{{patient_ethnicity_code}}</td></tr>\n<tr><td>Arrival Mode</td><td>Patient arranged own transport / walk-in</td><td>999071000000103</td><td>1048071000000103</td></tr>\n<tr><td>Accommodation</td><td>Usual stable accommodation e.g. home / flat</td><td>266939009</td><td>414418009</td></tr>\n<tr><td>Attendance Category</td><td>Unplanned</td><td>N/A</td><td>1</td></tr>\n<tr><td>Overseas Visitor</td><td>NHS funded</td><td>N/A</td><td>A</td></tr>\n</tbody>\n</table>\n</text>\n</section>\n</component>\n\n</structuredBody>\n</component>\n</ClinicalDocument>",
+        "receivedAt": "{{document_sent_datetime}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // Message
+        const odscode = "Y51";
+        const destination_odscode = "Y51";
+        const dos_service_id = "2000111662"
+
+        bru.setVar("odscode", odscode);
+        bru.setVar("destination_odscode", destination_odscode);
+        bru.setVar("dos_service_id", dos_service_id);
+        bru.setVar("messageId", '{{$guid}}');
+        bru.setVar("profileId", '{{$guid}}');
+        bru.setVar("trackingId", '{{$guid}}');  
+
+        // // Patient
+        // bru.setVar("patient_nhs_number", "9657847419");
+
+        // bru.setVar("patient_given_name", "Amos");
+        // bru.setVar("patient_family_name", "HOMAN");
+
+        // bru.setVar("patient_dob", "19850312");
+        // bru.setVar("patient_gender_code", "M");
+
+        // // Demographics
+        // bru.setVar("patient_ethnicity", "White British");
+        // bru.setVar("patient_ethnicity_code", "A");
+
+        // Patient
+        bru.setVar("patient_nhs_number", "9449303878"); //8888880002(demo) 9999990002(nhs) 9449305838
+
+        bru.setVar("patient_given_name", "Alfies");
+        bru.setVar("patient_family_name", "HAMALAINEN");
+
+        bru.setVar("patient_dob", "19980415");
+        bru.setVar("patient_gender_code", "M");
+
+        // Demographics
+        bru.setVar("patient_ethnicity", "White British");
+        bru.setVar("patient_ethnicity_code", "A");
+
+        // Document / Case
+        const documentGuid = bru.interpolate('{{$guid}}');
+
+        bru.setVar("document_guid", documentGuid);
+
+        // Date Time of Document
+        const now = new Date();
+        const timestamp =
+          now.getFullYear().toString() +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          String(now.getDate()).padStart(2, "0") +
+          String(now.getHours()).padStart(2, "0") +
+          String(now.getMinutes()).padStart(2, "0") +
+          String(now.getSeconds()).padStart(2, "0");
+
+        bru.setVar("document_timestamp", timestamp);
+
+        // Date Time of Document Sent
+        const isoStringDateTime =
+          now.toISOString()      // 2026-07-16T13:45:23.123Z
+             .replace('Z', '0000Z'); // 2026-07-16T13:45:23.1230000Z
+
+        bru.setVar("document_sent_datetime", isoStringDateTime);
+
+        const payload = bru.interpolate(req.body);
+
+        const finalPayload = bru.interpolate(req.body);
+
+        console.log("========== FINAL REQUEST ==========");
+        console.log(finalPayload);
+        console.log("==================================");
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

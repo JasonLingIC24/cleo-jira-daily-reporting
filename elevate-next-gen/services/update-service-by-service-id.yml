@@ -1,0 +1,55 @@
+info:
+  name: update-service-by-service-id
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/contracts/{{CONTRACT-ID}}/services/{{SERVICE-ID}}"
+  body:
+    type: json
+    data: |+
+      {
+        "acceptsBaRS": true,
+        "acceptsITK": true,
+        "dosServiceId": "1000000002",
+        "locationId": "{{LOCATION-ID}}",
+        "serviceCatalogId": "a6edaf01-e6c1-40e3-8721-d8fd72199bf1",
+        "supportsBooking": true,
+        "term": {
+          "startDateTime": "2026-04-19T23:00:00Z",
+          "endDateTime": "2026-05-01T22:59:00Z"      
+        }
+      }
+
+      // contract dates
+      //        "startDateTime": "2026-04-19T23:00:00Z",
+      //        "endDateTime": "2026-04-30T22:59:00Z"
+
+      // 7261ff7a-2eea-4a6b-aff4-593592dce2ff
+      //         "startDateTime": "2026-04-21T23:00:00Z",
+      //         "endDateTime": "2026-04-27T22:59:00Z"
+      //         "dosServiceId": "1000000002",
+
+      // e924c327-2202-4d55-b078-53cfa2f5ed1d
+      //         "startDateTime": "2026-04-19T23:00:00Z",
+      //         "endDateTime": "2026-04-24T22:59:00Z"
+      //         "dosServiceId": "1000000001",
+
+  auth: inherit
+
+runtime:
+  variables:
+    - name: CONTRACT-ID
+      value: a31b55bc-091b-41d3-87ae-7907239524ce
+    - name: SERVICE-ID
+      value: 7261ff7a-2eea-4a6b-aff4-593592dce2ff
+    - name: LOCATION-ID
+      value: b0968839-6fdd-4139-9d20-8899887b829f
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,56 @@
+info:
+  name: create-contract
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/contracts"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "{{$randomCompanyName}}",
+        "primaryContact": {
+          "email": "{{$randomUserName}}@{{$randomDomainWord}}.{{$randomDomainSuffix}}",
+          "name": {
+            "family": "{{$randomLastName}}",
+            "given": [
+              "{{$randomFirstName}}"
+            ],
+            "prefix": [
+              "{{$randomNamePrefix}}"
+            ],
+            "use": "work"
+          },
+          "phone": "0191 876 5432"
+        },
+        "term": {
+          "endDateTime": "{{$randomDateFuture}}",
+          "startDateTime": "{{$isoTimestamp}}"
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("GIVEN-NAME", bru.interpolate('{{$randomFirstName}}'));
+        bru.setVar("FAMILY-NAME", bru.interpolate('{{$randomLastName}}'));
+    - type: after-response
+      code: |-
+        bru.setEnvVar("CREATED-CONTRACT-ID", res.body.id);
+        bru.setEnvVar("CREATED-CONTRACT-NAME", res.body.name);
+        bru.setEnvVar("CREATED-CONTRACT-STARTDATETIME", res.body.term.startDateTime);
+        bru.setEnvVar("CREATED-CONTRACT-ENDDATETIME", res.body.term.endDateTime);
+
+
+        console.log("Created Contract : ", res.body);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

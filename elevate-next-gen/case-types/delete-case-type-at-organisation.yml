@@ -1,0 +1,24 @@
+info:
+  name: delete-case-type-at-organisation
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/cases/types/{{CASE-TYPE-ID}}"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  variables:
+    - name: CASE-TYPE-ID
+      value: dbc2f86d-c344-4772-b2ee-0f289a3249ed
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

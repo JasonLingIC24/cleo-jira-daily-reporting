@@ -1,0 +1,704 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+	<soap:Header>
+		<MessageID xmlns="http://www.w3.org/2005/08/addressing">{{message_id}}</MessageID>
+		<Action xmlns="http://www.w3.org/2005/08/addressing">
+			urn:nhs-itk:services:201005:SendNHS111Report-v2-0</Action>
+		<To xmlns="http://www.w3.org/2005/08/addressing">
+			https://nve01.oneoneone.nhs.uk:1880/NHS111Reportv20.svc</To>
+		<ns3:Security
+			xmlns:ns3="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+			xmlns="http://www.w3.org/2000/09/xmldsig#"
+			xmlns:ns2="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+			<ns3:UsernameToken>
+				<ns3:Username>econsult.iuc.itk</ns3:Username>
+			</ns3:UsernameToken>
+			<ns2:Timestamp ns2:Id="33AE741B-4D98-4537-9A09-F5F5EE10DF8F">
+				<ns2:Created>2026-12-31T07:24:10.329Z</ns2:Created>
+				<ns2:Expires>2026-12-31T07:34:10.329Z</ns2:Expires>
+			</ns2:Timestamp>
+		</ns3:Security>
+	</soap:Header>
+	<soap:Body>
+		<itk:DistributionEnvelope xmlns:itk="urn:nhs-itk:ns:201005" xmlns="urn:hl7-org:v3">
+			<itk:header trackingid="{{tracking_id}}"
+				service="urn:nhs-itk:services:201005:SendNHS111Report-v2-0">
+				<itk:addresslist>
+					<itk:address uri="urn:nhs-uk:addressing:ods:{{destination_ods_code}}" />
+				</itk:addresslist>
+				<itk:auditIdentity>
+					<itk:id uri="urn:nhs-uk:identity:ods:8JJ28" />
+				</itk:auditIdentity>
+				<itk:manifest count="1">
+					<itk:manifestitem id="uuid_75317908-3E5C-4AD3-AAFF-D09112826ED9" mimetype="text/xml"
+						profileid="urn:nhs-en:profile:NonCodedCDADocument-v2-1" />
+				</itk:manifest>
+				<itk:senderAddress uri="urn:nhs-uk:addressing:ods:8JJ28" />
+				<itk:handlingSpecification>
+					<itk:spec key="urn:nhs-itk:ns:201005:infackrequested" value="true" />
+					<itk:spec key="urn:nhs-itk:ns:201005:ackrequested" value="false" />
+					<itk:spec key="urn:nhs-itk:ns:201005:interaction"
+						value="urn:nhs-itk:interaction:primaryEmergencyDepartmentRecipientNHS111CDADocument-v2-0" />
+				</itk:handlingSpecification>
+			</itk:header>
+			<itk:payloads count="1">
+				<itk:payload id="uuid_75317908-3E5C-4AD3-AAFF-D09112826ED9">
+					<ClinicalDocument classCode="DOCCLIN" moodCode="EVN">
+						<typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3" />
+						<npfitlc:messageType extension="POCD_MT010011GB02"
+							root="2.16.840.1.113883.2.1.3.2.4.18.17" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+						<id root="75317908-3E5C-4AD3-AAFF-D09112826ED9" />
+						<code code="819551000000100" codeSystem="2.16.840.1.113883.2.1.3.2.4.15" />
+						<title>Booking request for {{patient_full_name}} ({{patient_gender}}, Age {{patient_age}})</title>
+						<effectiveTime value="20260130072410+0000" />
+						<confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" />
+						<setId root="84D3230F-4464-40C0-BB16-4B3C75069358" />
+						<versionNumber value="1" />
+						<recordTarget contextControlCode="OP" typeCode="RCT">
+							<npfitlc:contentId extension="COCD_TP145201GB02#PatientRole"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<patientRole classCode="PAT">
+								<templateId extension="COCD_TP145201GB02#PatientRole"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<id extension="{{patient_nhs_number}}" root="2.16.840.1.113883.2.1.3.2.4.18.23" />
+								<addr use="H">
+									<streetAddressLine>{{patient_address_line_1}}</streetAddressLine>
+									<streetAddressLine>{{patient_address_line_2}}</streetAddressLine>
+									<streetAddressLine>{{patient_address_line_3}}</streetAddressLine>
+									<postalCode>{{patient_postcode}}</postalCode>
+								</addr>
+								<telecom use="MC" value="tel:{{patient_phone}}" />
+								<patient classCode="PSN" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145201GB02#patientPatient"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<name>
+										<given>{{patient_given_name}}</given>
+										<family>{{patient_family_name}}</family>
+									</name>
+									<administrativeGenderCode code="{{patient_gender_code}}" codeSystem="2.16.840.1.113883.2.1.3.2.4.16.25"
+										displayName="{{patient_gender}}" />
+									<birthTime value="{{patient_dob}}" />
+								</patient>
+								<providerOrganization classCode="ORG" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145201GB01#providerOrganization"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<id extension="{{gp_ods_code}}" root="2.16.840.1.113883.2.1.3.2.4.19.1" />
+									<name>{{gp_name}}</name>
+									<standardIndustryClassCode code="001"
+										codeSystem="2.16.840.1.113883.2.1.3.2.4.17.289" displayName="GP Practice" />
+								</providerOrganization>
+							</patientRole>
+						</recordTarget>
+						<author contextControlCode="OP" typeCode="AUT">
+							<npfitlc:contentId extension="COCD_TP145207GB01#AssignedAuthorDevice"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<functionCode code="OA" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.178"
+								displayName="Originating Author" />
+							<time value="20260130072410+0000" />
+							<assignedAuthor classCode="ASSIGNED">
+								<templateId extension="COCD_TP145207GB01#AssignedAuthorDevice"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<id nullFlavor="NI" />
+								<assignedAuthoringDevice classCode="DEV" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145207GB01#assignedAuthoringDevice"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<manufacturerModelName>eConsult</manufacturerModelName>
+									<softwareName>eConsult v7.53.0</softwareName>
+								</assignedAuthoringDevice>
+								<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145207GB01#representedOrganization"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<id extension="8JJ28" root="2.16.840.1.113883.2.1.3.2.4.19.1" />
+									<name>{{tester_name}}</name>
+								</representedOrganization>
+							</assignedAuthor>
+						</author>
+						<custodian typeCode="CST">
+							<npfitlc:contentId extension="COCD_TP145018UK03#AssignedCustodian"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<assignedCustodian classCode="ASSIGNED">
+								<templateId extension="COCD_TP145018UK03#AssignedCustodian"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<representedCustodianOrganization classCode="ORG" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145018UK03#representedCustodianOrganization"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<id extension="8JJ28" root="2.16.840.1.113883.2.1.3.2.4.19.1" />
+									<name>{{tester_name}}</name>
+								</representedCustodianOrganization>
+							</assignedCustodian>
+						</custodian>
+						<informationRecipient typeCode="PRCP">
+							<npfitlc:contentId extension="COCD_TP145203GB03#IntendedRecipient"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<intendedRecipient classCode="ASSIGNED">
+								<templateId extension="COCD_TP145203GB03#IntendedRecipient"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<receivedOrganization classCode="ORG" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145203GB03#representedOrganization"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<id extension="{{dos_id}}" root="2.16.840.1.113883.2.1.3.2.4.19.2" />
+									<name>{{informant_name}} UTC</name>
+								</receivedOrganization>
+							</intendedRecipient>
+						</informationRecipient>
+						<participant contextControlCode="OP" typeCode="NOT">
+							<npfitlc:contentId extension="COCD_TP145007UK03#RelatedEntity"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<functionCode code="AULR" codeSystem="2.16.840.1.113883.5.88"
+								displayName="patient's next of kin" />
+							<associatedEntity classCode="PRS">
+								<templateId extension="COCD_TP145007UK03#RelatedEntity"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<code code="22" codeSystem="2.16.840.1.113883.2.1.3.2.4.16.45" displayName="My wife" />
+								<addr />
+								<telecom use="MC" value="tel:07980349575" />
+								<associatedPerson classCode="PSN" determinerCode="INSTANCE">
+									<templateId extension="COCD_TP145007UK03#relationshipHolder"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<name>
+										<given>THIRD PARTY FORENAME</given>
+										<family>THIRD PARTY SURNAME</family>
+									</name>
+								</associatedPerson>
+							</associatedEntity>
+						</participant>
+						<componentOf typeCode="COMP">
+							<npfitlc:contentId extension="COCD_TP146228GB01#EncompassingEncounter"
+								root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+							<encompassingEncounter classCode="ENC" moodCode="EVN">
+								<templateId extension="COCD_TP146232GB01#EncompassingEncounter"
+									root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+								<id extension="{{encounter_guid}}"
+									root="2.16.840.1.113883.2.1.3.2.4.18.49" />
+								<id extension="{{encounter_reference}}"
+									root="2.16.840.1.113883.2.1.3.2.4.18.35" />
+								<code code="UrgentCareCheckIn" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.326"
+									displayName="Urgent Care Check In" />
+								<effectiveTime>
+									<low value="20260130072410+0000" />
+								</effectiveTime>
+								<dischargeDispositionCode code="{{disposition_code}}"
+									codeSystem="2.16.840.1.113883.2.1.3.2.4.17.325"
+									displayName="Patient awaiting initial assessment" />
+								<location typeCode="LOC">
+									<templateId extension="COCD_TP146232GB01#location"
+										root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+									<npfitlc:contentId extension="NPFIT-000099#Role"
+										root="2.16.840.1.113883.2.1.3.2.4.18.16" xmlns:npfitlc="NPFIT:HL7:Localisation" />
+									<healthCareFacility classCode="ISDLOC">
+										<templateId extension="COCD_TP145222GB02#HealthCareFacility"
+											root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+										<id nullFlavor="NA" />
+									</healthCareFacility>
+								</location>
+							</encompassingEncounter>
+						</componentOf>
+						<component contextConductionInd="true" typeCode="COMP">
+							<structuredBody classCode="DOCBODY" moodCode="EVN">
+								<component contextConductionInd="true" typeCode="COMP">
+									<section classCode="DOCSECT" moodCode="EVN">
+										<id root="C009DF0B-38B1-4A6B-BECF-B7385BD92AD8" />
+										<component contextConductionInd="true" typeCode="COMP">
+											<npfitlc:contentId extension="COCD_TP146246GB01#Section1"
+												root="2.16.840.1.113883.2.1.3.2.4.18.16"
+												xmlns:npfitlc="NPFIT:HL7:Localisation" />
+											<section classCode="DOCSECT" moodCode="EVN">
+												<templateId extension="COCD_TP146246GB01#Section1"
+													root="2.16.840.1.113883.2.1.3.2.4.18.2" />
+												<id root="E5A9E42E-C0F7-4F9D-BF6D-9C771A226829" />
+												<title>{{patient_full_name}} ({{patient_gender}}, Age {{patient_age}})</title>
+												<text>
+													<content styleCode="Italics">Presenting complaint:</content>
+													<br />
+													<content styleCode="bold">Calf Pain (ECDS / SNOMED ID 300954003)<br />
+														<br />Patient
+														phone: 07777777777 (phone number type: Mobile)<br />
+														<br />Emergency
+														Contact: THIRD PARTY FULL NAME, Wife, 07777777777 (phone number type:
+														Mobile)<br />
+														<br />
+													</content>
+													<content styleCode="Bold">Triage Score:</content>
+													<br />
+													<table>
+														<tbody>
+															<tr>
+																<td valign="top">P2</td>
+																<td valign="top" />
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<content styleCode="Bold">Infection control:</content>
+													<table>
+														<tbody>
+															<tr>
+																<td valign="top">COVID risks</td>
+																<td valign="top">None of these apply</td>
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<content styleCode="Bold">Guide to Answer Types:</content>
+													<table>
+														<tbody>
+															<tr>
+																<td valign="top">P1 Patient's issue may be an emergency</td>
+															</tr>
+															<tr>
+																<td valign="top">P2 Patient's issue may be urgent</td>
+															</tr>
+															<tr>
+																<td valign="top">P3 Some answers may need urgent attention</td>
+															</tr>
+															<tr>
+																<td valign="top">P4 Some answers may need close attention</td>
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<content styleCode="Bold">Summary of Urgent Issues:</content>
+													<table>
+														<tbody>
+															<tr>
+																<td valign="top">P2</td>
+																<td valign="top">Have you passed urine (peed) in the last 18 hours?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P3</td>
+																<td valign="top">Do you have any weakness in your painful calf
+																	(calves), leg(s) or foot (feet) that was not there<br />before?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Yes</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P4</td>
+																<td valign="top">Is this calf more swollen than your other calf?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Don't know</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P4</td>
+																<td valign="top">How bad is your calf pain?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">7-8 out of 10 - The pain is awful and
+																		prevents me from doing daily activities. It's hard to do<br />
+																		anything</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P4</td>
+																<td valign="top">Care: the patient is aged 65 or older</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Not answered</content>
+																	<br />
+																</td>
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<content styleCode="Bold">We'll now ask you some questions about your
+														symptoms:</content>
+													<table>
+														<tbody>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Are you allergic to any medicines, food or other
+																	substances?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you had chemotherapy or radiotherapy in the
+																	last 60 days?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Has a doctor told you that a medication you are on,
+																	or a condition you have, is affecting your<br />immune system?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Please describe your symptoms and tell us what your
+																	main concern is.</td>
+																<td valign="top">
+																	<content styleCode="Bold">The patient said</content>
+																	<br />
+																	<content>"Pain in right ankle and shin unable to put weight on it"</content>
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you had a temperature of 38 degrees C (100.4
+																	degrees F) or above during this illness?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you had a temperature below 36 degrees C (96.8
+																	degrees F) during this illness?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Are you more clumsy than usual or falling over?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Has there been a new or sudden change in your
+																	thinking, memory, or behaviour?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Are you having difficulty breathing?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Does your skin look blue, pale or blotchy?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Do you have a severe headache or stiff neck, or
+																	does it hurt to look at bright lights?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you developed a new rash over the last 48
+																	hours?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P2</td>
+																<td valign="top">Have you passed urine (peed) in the last 18 hours?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you had any shivering that you could not
+																	control?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Did you injure your calf (calves)?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Please describe your symptoms.</td>
+																<td valign="top">
+																	<content styleCode="Bold">The patient said</content>
+																	<br />
+																	<content>"I fell in kitchen on slippery floor and damaged lower
+																		right leg"</content>
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Which calf is painful?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Right</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P4</td>
+																<td valign="top">Is this calf more swollen than your other calf?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Don't know</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Are you currently experiencing any chest pain?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P4</td>
+																<td valign="top">How bad is your calf pain?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">7-8 out of 10 - The pain is awful and
+																		prevents me from doing daily activities. It's hard to do<br />
+																		anything</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Are you able to walk at least 4 steps without help?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Yes</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Is your painful calf paler or colder than your
+																	other calf?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top">P3</td>
+																<td valign="top">Do you have any weakness in your painful calf
+																	(calves), leg(s) or foot (feet) that was not there<br />before?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">Yes</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Is your calf (calves) hot and swollen?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Do you have redness of the skin?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you had leg surgery in the last 2 weeks?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you, or anyone in your household tested
+																	positive for COVID-19 in the last 6 weeks?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Have you received a COVID-19 vaccine in the last 28
+																	days?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Do you take any of the following medications?
+																	Select all that apply, then scroll down to press Next.</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">None of these apply</content>
+																	<br />
+																</td>
+															</tr>
+															<tr>
+																<td valign="top" />
+																<td valign="top">Is there anything else you think we should know?</td>
+																<td styleCode="Bold" valign="top">
+																	<content styleCode="Bold">No</content>
+																	<br />
+																</td>
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<br />
+													<content styleCode="Bold">ECDS Data</content>
+													<table>
+														<tbody>
+															<tr>
+																<th>
+																	<content styleCode="Underline">Question</content>
+																</th>
+																<th>
+																	<content styleCode="Underline">Answer</content>
+																</th>
+																<th>
+																	<content styleCode="Underline">ECDS question ID</content>
+																</th>
+																<th>
+																	<content styleCode="Underline">ECDS answer ID</content>
+																</th>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Attendance Source</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Self / family / friends / education /
+																		work colleague</content>
+																</td>
+																<td valign="top">999002991000000109</td>
+																<td valign="top">507291000000100</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Ethnicity</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">White British</content>
+																</td>
+																<td valign="top">N/A</td>
+																<td valign="top">A</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Arrival Mode</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Patient arranged own transport / walk-in</content>
+																</td>
+																<td valign="top">999002981000000107</td>
+																<td valign="top">1048071000000103</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Accommodation Status</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Patient has own stable accommodation
+																		e.g. home / flat</content>
+																</td>
+																<td valign="top">999003051000000109</td>
+																<td valign="top">414418009</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Attendance Category</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Unplanned First Emergency Care
+																		Attendance for a new clinical condition (or deterioration of a<br />chronic
+																		condition).</content>
+																</td>
+																<td valign="top">N/A</td>
+																<td valign="top">1</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Overseas Visitor</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Charging category A: Standard NHS
+																		-funded PATIENT</content>
+																</td>
+																<td valign="top">N/A</td>
+																<td valign="top">A</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Place of Injury</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">Kitchen</content>
+																</td>
+																<td valign="top">991291000000101</td>
+																<td valign="top">1065001000000108</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Injury Activity Type</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">DIY / maintenance</content>
+																</td>
+																<td valign="top">1024501000000108</td>
+																<td valign="top">1068411000000106</td>
+															</tr>
+															<tr>
+																<td valign="top">
+																	<content styleCode="Italics">Date &amp; Time of Injury</content>
+																</td>
+																<td valign="top">
+																	<content styleCode="Bold">28-01-2026 18:30</content>
+																</td>
+																<td valign="top">N/A</td>
+																<td valign="top">N/A</td>
+															</tr>
+														</tbody>
+													</table>
+													<br />
+													<br />
+												</text>
+											</section>
+										</component>
+									</section>
+								</component>
+							</structuredBody>
+						</component>
+					</ClinicalDocument>
+				</itk:payload>
+			</itk:payloads>
+		</itk:DistributionEnvelope>
+	</soap:Body>
+</soap:Envelope> 

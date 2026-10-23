@@ -1,0 +1,40 @@
+info:
+  name: create-location
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/locations"
+  body:
+    type: json
+    data: |-
+      {
+        "address": {
+          "lines": [
+            "{{$randomStreetName}}","myTest Town","{{$randomCity}}"
+          ],
+          "postalCode": "MY735ET",
+          "use": "work"
+        },
+        "name": "{{$randomCompanyName}}",
+        "phone": "0121 842 1357",
+        "status": "active",
+        "type": "physical"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setEnvVar("CREATED-LOCATION-ID", res.body.id);
+        bru.setEnvVar("CREATED-LOCATION-NAME", res.body.name);
+        console.log("Created Location : ", res.body);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,35 @@
+info:
+  name: update-location-by-location-id
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/locations/{{UPDATE-LOCATION-ID}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "{{GET-LOCATION.name}}",
+        "type": "physical",
+        "status": "active",
+        "address": {
+          "use": "work",
+          "lines": [ "{{$randomStreetName}}","myTest Town","{{$randomCity}}" ],
+          "postalCode": "MY735ET"
+        },
+        "phone": "0121 842 1357"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: UPDATE-LOCATION-ID
+      value: 0195e16a-f7da-46d0-a80c-ad57287ee6ea
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,38 @@
+info:
+  name: create-service
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/contracts/{{CREATED-CONTRACT-ID}}/services"
+  body:
+    type: json
+    data: |-
+      {
+        "acceptsBaRS": true,
+        "acceptsITK": true,
+        "dosServiceId": "{{$randomBankAccount}}",
+        "locationId": "{{CREATED-LOCATION-ID}}",
+        "serviceCatalogId": "a6edaf01-e6c1-40e3-8721-d8fd72199bf1",
+        "supportsBooking": true,
+        "term": {
+            "startDateTime": "2026-05-11T23:00:00Z",
+            "endDateTime": "2026-05-15T22:59:00Z"
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setEnvVar("CREATED-SERVICE-ID", res.body.id);
+        console.log("Created Service : ", res.body);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

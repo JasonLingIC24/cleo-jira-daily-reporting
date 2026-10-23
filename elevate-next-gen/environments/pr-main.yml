@@ -1,0 +1,31 @@
+variables:
+  - name: BASE-URL
+    value: https://pr-{{PR-NUMBER}}.elevate-dev.cleosystems.com:8080
+  - name: ORG-ID
+    value: 33ffe3a0-da78-4b36-b46f-a23769f52253
+  - name: ROLE-ID
+    value: 0db8acb5-7103-4226-a7d9-69eaba752bc7
+  - name: EVA-SESSION-ID
+    value: ""
+  - name: PR-NUMBER
+    value: main
+  - name: USER-ID
+    value: 510e9db0-800c-4c79-b65e-1291078d9b28
+  - name: ROLE-NAME
+    value: Eva Super Admin
+  - name: ORGANISATION-ID
+    value: 33ffe3a0-da78-4b36-b46f-a23769f52253
+  - name: ORGANISATION-NAME
+    value: Smallpox Clinic
+  - name: BASE-PRIVATE-URL
+    value: https://pr-{{PR-NUMBER}}.elevate-dev.cleosystems.com:8081
+  - name: SERVICE-CATALOG-ID
+    value: e7788a81-88b0-4d2c-ac78-58dc735d29b0
+  - name: SERVICE-CATALOG-NAME
+    value: "111"
+  - name: SERVICE-CATALOG-TYPE
+    value: telephony
+  - name: ITK-GATEWAY-BASE-URL
+    value: https://itk-itk6.elevate-dev.cleosystems.com:5000
+  - name: SOURCE-FILE-PATH
+    value: C:\Users\jason.ling\OneDrive - Integrated Care 24 Ltd\Documents\bruno\Elevate

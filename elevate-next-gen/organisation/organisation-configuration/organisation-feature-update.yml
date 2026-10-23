@@ -1,0 +1,27 @@
+info:
+  name: organisation-feature-update
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/configuration"
+  headers:
+    - name: Cookie
+      value: .eva-session-id={{EVA-SESSION-ID}}
+  body:
+    type: json
+    data: |
+      {
+        "configKey": "featurePatientEventList",
+        "newValue": true,
+        "oldValue": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

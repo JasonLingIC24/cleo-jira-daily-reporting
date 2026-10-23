@@ -1,0 +1,39 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/login"
+  body:
+    type: json
+    data: |-
+      {
+          "username": "{{ADMIN-USERNAME}}",
+          "password": "{{PASSWORD}}"
+      }
+
+runtime:
+  variables:
+    - name: ADMIN-USERNAME
+      value: dev.admin@evahealth.co.uk
+    - name: SYSTEMS-SUPPORT-USERNAME
+      value: alexander.fleming@evahealth.co.uk
+    - name: PASSWORD
+      value: protectMe!
+    - name: CLINICAL-PRACTITIONER-USERNAME
+      value: rosalind.franklin@evahealth.co.uk
+    - name: NURSE-USERNAME
+      value: rose.frank@evahealth.co.uk
+    - name: CLERICAL-USERNAME
+      value: david.brent@evahealth.co.uk
+    - name: USER-LOGIN
+      value: jason.ling+009@cleosystems.com
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

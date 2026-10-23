@@ -1,0 +1,51 @@
+info:
+  name: users-me
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE-URL}}/api/users/me"
+  headers:
+    - name: Cookie
+      value: .eva-session-id={{EVA-SESSION-ID}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        //const orgName = "St Marys Hospital" //bru.getEnvVar("ORGANISATION-NAME");
+        const roleName = bru.getEnvVar("ROLE-NAME");
+        const orgName = "PTL Patient Tracker List Service"
+        // 111 Contingency Test Org
+        // PTL Patient Tracker List Service
+        // INTEGRATED CARE 24 LTD
+        // POX HEALTH
+        // St Mary's Hospital
+
+        const org = res.body.orgs.find(o => o.name === orgName);
+
+        if (!org) {
+            throw new Error(`Organisation '${orgName}' not found`);
+        }
+
+        const role = org.roles.find(r => r.name === roleName);
+
+        if (!role) {
+            throw new Error(`Role '${roleName}' not found in '${orgName}'`);
+        }
+
+        bru.setEnvVar("USER-ID", res.body.user.id);
+        bru.setEnvVar("ORGANISATION-ID", org.id);
+        bru.setEnvVar("ROLE-ID", role.id);
+
+        console.log(`Organisation ID: ${org.id}`);
+        console.log(`Role ID: ${role.id}`);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

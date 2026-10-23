@@ -1,0 +1,57 @@
+info:
+  name: create-organisation
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/orgs"
+  body:
+    type: json
+    data: |-
+      {
+          "type": "NHS",
+          "businessName": "PTL Patient Tracking List Service",
+          "legalName": "PTL Patient Tracking List Service",
+          "commissionerCode": "PTL01",
+          "autoSync": false,
+          "address": {
+              "lines": [
+                  "Kingston House",
+                  "Long Barrow",
+                  "Orbital Park",
+                  "Ashford",
+                  "Kent"
+              ],
+              "postalCode": "TN24 0GP"
+          },
+          "email": "susan.spriggs@cleosystems.com",
+          "phone": "07000000000",
+          "primaryContact": {
+              "name": {
+                  "given": [
+                      "Susan"
+                  ],
+                  "family": "Spriggs"
+              },
+              "email": "susan.spriggs@cleosystems.com",
+              "phone": "07000000000"
+          },
+          "status": "active"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setEnvVar("CREATED-ORGANISATION-ID", res.body.id);
+        bru.setEnvVar("CREATED-ORGANISATION-NAME", res.body.businessName);
+        console.log("Created Organisation : ", res.body);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

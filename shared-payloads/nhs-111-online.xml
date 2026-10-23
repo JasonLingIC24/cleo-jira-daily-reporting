@@ -1,0 +1,252 @@
+  <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  	<soap:Header>
+  		<wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+  			<wsu:Timestamp wsu:Id="06CF3021-6E37-4A0F-B393-DE8F9EDA3FAD" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+  				<wsu:Created>2026-01-30T09:13:55.2766321Z</wsu:Created>
+  				<wsu:Expires>2027-01-30T09:18:55.2766321Z</wsu:Expires>
+  			</wsu:Timestamp>
+  			<wsse:UsernameToken>
+  				<wsse:Username>none</wsse:Username>
+  			</wsse:UsernameToken>
+  		</wsse:Security>
+  		<Action xmlns="http://www.w3.org/2005/08/addressing">urn:nhs-itk:services:201005:SendNHS111Report-v2-0</Action>
+  		<To xmlns="http://www.w3.org/2005/08/addressing">https://nve01.oneoneone.nhs.uk:1880/NHS111Reportv20.svc</To>
+  		<MessageID xmlns="http://www.w3.org/2005/08/addressing">{{message_id}}</MessageID>
+  		<ReplyTo xmlns="http://www.w3.org/2005/08/addressing">
+  			<Address>http://www.w3.org/2005/08/addressing/anonymous</Address>
+  		</ReplyTo>
+  	</soap:Header>
+  	<soap:Body>
+  		<itk:DistributionEnvelope xmlns:itk="urn:nhs-itk:ns:201005">
+  			<itk:header trackingid="{{tracking_id}}" service="urn:nhs-itk:services:201005:SendNHS111Report-v2-0">
+  				<itk:addresslist>
+  					<itk:address uri="urn:nhs-uk:addressing:ods:{{destination_ods_code}}"/>
+  					<itk:address type="2.16.840.1.113883.2.1.3.2.4.18.44" uri="{{dos_id}}"/>
+  				</itk:addresslist>
+  				<itk:auditIdentity>
+  					<itk:id uri="urn:nhs-uk:identity:ods:YDDF4"/>
+  				</itk:auditIdentity>
+  				<itk:manifest count="1">
+  					<itk:manifestitem id="uuid_60678B57-CCC3-4D8B-A2F3-0335ABB34F7D" mimetype="text/xml" profileid="urn:nhs-en:profile:nhs111CDADocument-v2-0"/>
+  				</itk:manifest>
+  				<itk:handlingSpecification>
+  					<itk:spec key="urn:nhs-itk:ns:201005:interaction" value="urn:nhs-itk:interaction:primaryOutofHourRecipientNHS111CDADocument-v2-0"/>
+  				</itk:handlingSpecification>
+  			</itk:header>
+  			<itk:payloads count="1">
+  				<itk:payload id="uuid_60678B57-CCC3-4D8B-A2F3-0335ABB34F7D">
+  					<ClinicalDocument classCode="DOCCLIN" moodCode="EVN" xmlns="urn:hl7-org:v3" xmlns:npfitpt="xhtml:NPfIT:PresentationText" xmlns:npfitlc="NPFIT:HL7:Localisation">
+  						<typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3"/>
+  						<npfitlc:messageType extension="POCD_MT200001GB02" root="2.16.840.1.113883.2.1.3.2.4.18.17"/>
+  						<id root="88A45FBD-129F-4F9E-94E1-4B1177BCACC4"/>
+  						<code codeSystem="2.16.840.1.113883.2.1.3.2.4.15" code="819551000000100"/>
+  						<title>NHS 111 Report</title>
+  						<effectiveTime value="20260130091355+0000"/>
+  						<confidentialityCode displayName="normal" codeSystem="2.16.840.1.113883.1.11.16926" code="N"/>
+  						<setId root="61D67A89-60BF-4A75-809E-9B307444E6EB"/>
+  						<versionNumber value="1"/>
+  						<recordTarget contextControlCode="OP" typeCode="RCT">
+  							<npfitlc:contentId extension="COCD_TP145201GB01#PatientRole" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<patientRole classCode="PAT">
+  								<templateId extension="COCD_TP145201GB01#PatientRole" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<id extension="9449306311" root="2.16.840.1.113883.2.1.4.1"/>
+  								<id assigningAuthorityName="YDDF4:NHS DIGITAL NHS TRUST" extension="111-ONLINE-69FA7" root="2.16.840.1.113883.2.1.3.2.4.18.24"/>
+  								<addr use="H">
+									<streetAddressLine>{{patient_address_line_1}}</streetAddressLine>
+									<streetAddressLine>{{patient_address_line_2}}</streetAddressLine>
+									<streetAddressLine>{{patient_address_line_3}}</streetAddressLine>
+									<postalCode>{{patient_postcode}}</postalCode>
+  								</addr>
+  								<addr use="PHYS">
+  									<streetAddressLine>KINGSTON HOUSE</streetAddressLine>
+  									<streetAddressLine>THE LONG BARROW ORBITAL PARK</streetAddressLine>
+  									<streetAddressLine>ASHFORD</streetAddressLine>
+  									<streetAddressLine>KENT</streetAddressLine>
+  									<postalCode>TN24 0GP</postalCode>
+  								</addr>
+  								<telecom use="EC" value="tel:447766491014"/>
+  								<patient classCode="PSN" determinerCode="INSTANCE">
+  									<templateId extension="COCD_TP145201GB01#patientPatient" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<name>
+										<given>{{patient_given_name}}</given>
+										<family>{{patient_family_name}}</family>
+  									</name>
+  									<administrativeGenderCode displayName="{{patient_gender}}" codeSystem="2.16.840.1.113883.2.1.3.2.4.16.25" code="{{patient_gender_code}}"/>
+  									<birthTime value="{{patient_dob}}"/>
+  								</patient>
+  							</patientRole>
+  						</recordTarget>
+  						<author typeCode="AUT" contextControlCode="OP">
+  							<npfitlc:contentId extension="COCD_TP145200GB01#AssignedAuthor" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<functionCode displayName="Originating Author" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.178" code="OA"/>
+  							<time value="20260130091355+0000"/>
+  							<assignedAuthor classCode="ASSIGNED">
+  								<templateId extension="COCD_TP145200GB01#AssignedAuthor" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<id assigningAuthorityName="NHS Digital Message Engine" extension="NHS Digital Message Engine" root="2.16.840.1.113883.2.1.3.2.4.18.24"/>
+  								<code displayName="OOH call handler" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.196" code="T1"/>
+  								<assignedPerson classCode="PSN" determinerCode="INSTANCE">
+  									<templateId extension="COCD_TP145200GB01#assignedPerson" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<name>
+  										<given>Online</given>
+  										<family>User</family>
+  									</name>
+  								</assignedPerson>
+  								<representedOrganization classCode="ORG" determinerCode="INSTANCE">
+  									<templateId extension="COCD_TP145200GB01#representedOrganization" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<id extension="YDDF4" root="2.16.840.1.113883.2.1.3.2.4.19.1"/>
+  									<name>NHS Digital Message Engine</name>
+  								</representedOrganization>
+  							</assignedAuthor>
+  						</author>
+  						<informant typeCode="INF" contextControlCode="OP">
+  							<npfitlc:contentId extension="COCD_TP145007UK03#RelatedEntity" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<relatedEntity classCode="PRS">
+  								<templateId extension="COCD_TP145007UK03#RelatedEntity" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<code displayName="Self" codeSystem="2.16.840.1.113883.2.1.3.2.4.16.45" code="21"/>
+  								<addr use="HP">
+  									<streetAddressLine>Address Line 1</streetAddressLine>
+  									<streetAddressLine>Address Line 2</streetAddressLine>
+  									<streetAddressLine>Address Town</streetAddressLine>
+  									<streetAddressLine>Address County</streetAddressLine>
+  									<postalCode>POSTCODE</postalCode>
+  									<addressKey>10007307309</addressKey>
+  								</addr>
+  								<telecom use="EC" value="tel:07777777777"/>
+  							</relatedEntity>
+  						</informant>
+  						<custodian typeCode="CST">
+  							<npfitlc:contentId extension="COCD_TP145018UK03#AssignedCustodian" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<assignedCustodian classCode="ASSIGNED">
+  								<templateId extension="COCD_TP145018UK03#AssignedCustodian" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<representedCustodianOrganization classCode="ORG" determinerCode="INSTANCE">
+  									<templateId extension="COCD_TP145018UK03#representedCustodianOrganization" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<id extension="YDDF4" root="2.16.840.1.113883.2.1.3.2.4.19.1"/>
+  									<name>NHS Digital Message Engine</name>
+  								</representedCustodianOrganization>
+  							</assignedCustodian>
+  						</custodian>
+  						<informationRecipient typeCode="PRCP">
+  							<npfitlc:contentId extension="COCD_TP145203GB03#IntendedRecipient" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<intendedRecipient classCode="ASSIGNED">
+  								<templateId extension="COCD_TP145203GB03#IntendedRecipient" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<addr>
+  									<postalCode>POSTCODE</postalCode>
+  								</addr>
+  								<receivedOrganization classCode="ORG" determinerCode="INSTANCE">
+  									<templateId extension="COCD_TP145203GB03#representedOrganization" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<id extension="2000160300" root="2.16.840.1.113883.2.1.3.2.4.19.1"/>
+  									<name>111 Online - ED Validation IC24 - Gloucestershire</name>
+  								</receivedOrganization>
+  							</intendedRecipient>
+  						</informationRecipient>
+  						<authorization typeCode="AUTH">
+  							<npfitlc:contentId extension="COCD_TP146226GB02#Consent" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<consent moodCode="EVN" classCode="CONS">
+  								<templateId extension="COCD_TP146226GB02#Consent" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<id root="A709A442-3CF4-476E-8377-377700E727C7"/>
+  								<code displayName="Consent given for electronic record sharing" codeSystem="2.16.840.1.113883.2.1.3.2.4.15" code="9449306311"/>
+  								<statusCode code="completed"/>
+  							</consent>
+  						</authorization>
+  						<componentOf typeCode="COMP">
+  							<npfitlc:contentId extension="COCD_TP146232GB01#EncompassingEncounter" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  							<encompassingEncounter moodCode="EVN" classCode="ENC">
+  								<templateId extension="COCD_TP146232GB01#EncompassingEncounter" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  								<id extension="69fa784c-ad93-45f9-af6a-5e2b426dea14" root="2.16.840.1.113883.2.1.3.2.4.18.34"/>
+  								<id extension="111-ONLINE-69FA7" root="2.16.840.1.113883.2.1.3.2.4.18.35"/>
+  								<code displayName="NHS111 Encounter" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.326" code="NHS111Encounter"/>
+  								<effectiveTime>
+  									<low value="20260130091355+0000"/>
+  								</effectiveTime>
+  								<dischargeDispositionCode displayName="Refer to Treatment Centre within 1 hour" codeSystem="2.16.840.1.113883.2.1.3.2.4.17.325" code="Dx06"/>
+  								<location typeCode="LOC">
+  									<templateId extension="COCD_TP146232GB01#location" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  									<npfitlc:contentId extension="COCD_TP145222GB02#HealthCareFacility" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  									<healthCareFacility classCode="ISDLOC">
+  										<templateId extension="COCD_TP145222GB02#HealthCareFacility" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  										<id nullFlavor="NA"/>
+  										<location classCode="PLC" determinerCode="INSTANCE">
+  											<templateId extension="COCD_TP145222GB02#location" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  											<name nullFlavor="UNK"/>
+  											<addr use="PHYS">
+  												<streetAddressLine>Address Line 1</streetAddressLine>
+  												<streetAddressLine>Address Line 2</streetAddressLine>
+  												<streetAddressLine>Address Town</streetAddressLine>
+  												<streetAddressLine>Address County</streetAddressLine>
+  												<postalCode>POSTCODE</postalCode>
+  												<addressKey>10007307309</addressKey>
+  											</addr>
+  										</location>
+  									</healthCareFacility>
+  								</location>
+  							</encompassingEncounter>
+  						</componentOf>
+  						<component contextConductionInd="true" typeCode="COMP">
+  							<structuredBody moodCode="EVN" classCode="DOCBODY">
+  								<component contextConductionInd="true" typeCode="COMP">
+  									<section moodCode="EVN" classCode="DOCSECT">
+  										<id root="5EC295A5-20E0-4C08-9C26-A03C5312574D"/>
+  										<component contextConductionInd="true" typeCode="COMP">
+  											<npfitlc:contentId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  											<section moodCode="EVN" classCode="DOCSECT">
+  												<templateId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  												<id root="42954980-1DB9-4D40-89A6-F551FE7351BB"/>
+  												<title>Patient's Reported Condition</title>
+  												<text mediaType="text/x-hl7-text+xml">Flank or Side Pain<br/>
+  												</text>
+  											</section>
+  										</component>
+  										<component contextConductionInd="true" typeCode="COMP">
+  											<npfitlc:contentId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  											<section moodCode="EVN" classCode="DOCSECT">
+  												<templateId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  												<id root="2C18299D-AAD7-4F5A-BD62-02B439197B94"/>
+  												<title>Pathways Disposition</title>
+  												<text mediaType="text/x-hl7-text+xml">
+  													<content styleCode="bold">Disposition:<br/>
+  													</content>
+  													<content>Refer to Treatment Centre within 1 hour(Dx334)<br/>
+  													</content>
+  													<content styleCode="bold">Selected care service:<br/>
+  													</content>
+  													<content>111 Online - ED Validation IC24 - Gloucestershire<br/>
+  													</content>
+  												</text>
+  											</section>
+  										</component>
+  										<component contextConductionInd="true" typeCode="COMP">
+  											<npfitlc:contentId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  											<section moodCode="EVN" classCode="DOCSECT">
+  												<templateId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  												<id root="134096CC-B254-42C6-B7B3-7C2EB4F2647F"/>
+  												<title>Consultation Summary</title>
+  												<text mediaType="text/x-hl7-text+xml">
+  													<content>They were still able to carry out some everyday activities.<br/>Severe pain was reported.<br/>There was new shoulder tip pain.<br/>
+  														<br/>
+  													</content>
+  												</text>
+  											</section>
+  										</component>
+  										<component contextConductionInd="true" typeCode="COMP">
+  											<npfitlc:contentId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.16"/>
+  											<section moodCode="EVN" classCode="DOCSECT">
+  												<templateId extension="COCD_TP146246GB01#Section1" root="2.16.840.1.113883.2.1.3.2.4.18.2"/>
+  												<id root="9586041F-A8E0-4FD5-BB10-6FE2DA8B6831"/>
+  												<title>Pathways Assessment</title>
+  												<text mediaType="text/x-hl7-text+xml">
+  													<content>No the skin on the torso did not feel cold<br/>There was no abdominal pain.<br/>There was no possibility of pregnancy.<br/>They were still able to carry out some everyday activities.<br/>Severe pain was reported.<br/>The pain did not start in the chest, upper back or upper abdomen in the last 24 hours.<br/>There was no blood in the urine.<br/>The pain did not begin suddenly during physical activity.<br/>Childbirth had not occurred within the previous 7 days.<br/>Neither leg pain nor leg swelling had developed since symptom onset.<br/>The individual had not coughed up blood.<br/>There was no fever at the time of assessment or within the previous 12 hours.<br/>There was new shoulder tip pain.<br/>
+  														<br/>
+  													</content>
+  												</text>
+  											</section>
+  										</component>
+  									</section>
+  								</component>
+  							</structuredBody>
+  						</component>
+  					</ClinicalDocument>
+  				</itk:payload>
+  			</itk:payloads>
+  		</itk:DistributionEnvelope>
+  	</soap:Body>
+  </soap:Envelope>

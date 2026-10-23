@@ -1,0 +1,45 @@
+info:
+  name: update-contract-by-contract-id
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/contracts/{{UPDATE-CONTRACT-ID}}"
+  body:
+    type: json
+    data: |
+      {
+        "name": "{{GET-CONTRACT.name}}",
+        "primaryContact": {
+          "email": "",
+          "name": {
+            "family": "Holmes",
+                "given": [
+                  "Sherlock"
+                ],
+            "prefix": [
+              ""
+            ],
+            "use": ""
+          },
+          "phone": ""
+        },
+        "term": {
+          "startDateTime": "2026-05-18T23:00:00Z",
+          "endDateTime": "2026-05-31T22:59:00Z"
+        }
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: UPDATE-CONTRACT-ID
+      value: cd3c94fb-4f82-44f6-882c-6bd31f463c04
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

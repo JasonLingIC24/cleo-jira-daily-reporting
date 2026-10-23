@@ -1,0 +1,26 @@
+info:
+  name: ods-lookup-mockserver
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{ODS_FHIR_GATEWAY_URL}}/organisations/INT.{{ODS-CODE}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: ODS-CODE
+      value: AQJL
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setEnvVar("ODS-LOOKUP-CODE", bru.getRequestVar("ODS-CODE"));
+        bru.setEnvVar("ODS-LOOKUP-RESPONSE", res.body);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

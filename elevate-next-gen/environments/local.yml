@@ -1,0 +1,35 @@
+variables:
+  - name: BASE-URL
+    value: http://localhost:8080
+  - name: USER-ID
+    value: 510e9db0-800c-4c79-b65e-1291078d9b28
+  - name: ROLE-ID
+    value: 34ddf729-e1e8-48d2-b350-36c793295c21
+  - name: ROLE-NAME
+    value: Eva Super Admin
+  - name: ORGANISATION-ID
+    value: 33ffe3a0-da78-4b36-b46f-a23769f52253
+  - name: ORGANISATION-NAME
+    value: Smallpox Clinic
+  - name: BASE-PRIVATE-URL
+    value: http://localhost:8081
+  - name: SERVICE-CATALOG-ID
+    value: 5c9e9e1e-24af-456d-abcd-168ed3aee826
+  - name: SERVICE-CATALOG-NAME
+    value: "111"
+  - name: SERVICE-CATALOG-TYPE
+    value: telephony
+  - name: CREATED-CONTRACT-ID
+    value: cd3c94fb-4f82-44f6-882c-6bd31f463c04
+  - name: CREATED-CONTRACT-NAME
+    value: myFirstContractAA
+  - name: CREATED-CONTRACT-STARTDATETIME
+    value: 2026-03-09T15:21:00Z
+  - name: CREATED-CONTRACT-ENDDATETIME
+    value: 2026-03-09T00:00:00Z
+  - name: CREATED-LOCATION-ID
+    value: 8097378d-2cc5-4ad8-b1b7-0a2bd371d660
+  - name: CREATED-LOCATION-NAME
+    value: myFirstLocationA
+  - name: ODS_FHIR_GATEWAY_URL
+    value: http://localhost:1080/ods-fhir-gateway

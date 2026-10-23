@@ -1,0 +1,7 @@
+info:
+  name: repeat-caller-service-rcs
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

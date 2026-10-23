@@ -1,0 +1,25 @@
+info:
+  name: update-organisation-service-catalog
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{ORGANISATION-ID}}/service-catalog"
+  body:
+    type: json
+    data: |
+      [
+        {
+          "serviceId": "a9a8e26e-7ede-4970-afe3-90fed2e63840",
+          "status": "active"
+        }
+      ]
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

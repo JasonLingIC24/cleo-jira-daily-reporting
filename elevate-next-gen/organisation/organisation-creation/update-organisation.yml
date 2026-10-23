@@ -1,0 +1,57 @@
+info:
+  name: update-organisation
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{BASE-URL}}/api/orgs/{{UPDATE-ORGANISATION-ID}}"
+  body:
+    type: json
+    data: |-
+      {
+        "legalName": "(IECC CARE) INDEPENDENT EXCEL CARE CONSORTIUM LIMITED",
+        "businessName": "(IECC CARE) INDEPENDENT EXCEL CARE CONSORTIUM LIMITED",
+        "address": {
+          "lines": [
+            "OFFICE 1, BEACON LODGE COMPLEX",
+            "2 GLADSTONE ROAD"
+          ],
+          "postalCode": "CO1 2EB"
+        },
+        "phone": "0121 987 6543",
+        "email": "AR9L@nhs.net",
+        "odsCode": "AR9L",
+        "commissionerCode": "",
+        "status": "active",
+        "primaryContact": {
+          "email": "{{$randomUserName}}@{{$randomDomainName}}",
+          "name": {
+            "family": "{{$randomLastName}}",
+            "given": [
+              "{{$randomFirstName}}"
+            ],
+            "prefix": [
+              "{{$randomNamePrefix}}"
+            ],
+            "use": "home"
+          },
+          "phone": "0121 321 4567"
+        }
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: UPDATE-ORGANISATION-ID
+      value: 11aeab77-f693-4e76-a352-99b3b6de5914
+  scripts:
+    - type: before-request
+      code: bru.setVar("NEW-ORG-ID", bru.getEnvVar("NEW-ORG-ID"));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,46 @@
+info:
+  name: NHS 111 ITK Message
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{ITK-GATEWAY-BASE-URL}}/NHS111Reportv20.svc/{{destination_ods_code}}"
+  headers:
+    - name: Content-Type
+      value: text/xml; charset=utf-8
+    - name: SOAPAction
+      value: '"urn:nhs-itk:services:201005:SendNHS111Report-v2-0"'
+  body:
+    type: xml
+    data: ""
+  auth: inherit
+
+runtime:
+  variables:
+    - name: randomPatient
+      value:
+        type: boolean
+        data: "true"
+    - name: destinationOdsCode
+      value: RKE
+    - name: dosId
+      value: "2486013795"
+    - name: dispositionCode
+      value: EC003
+    - name: sourceSystem
+      value: eConsult
+      description: nhs-111, nhs-111-online, eConsult
+  scripts:
+    - type: before-request
+      code: |-
+        // Require source code to set body and message type variables
+        const newPostCase = require(`${bru.getEnvVar("COLLECTION-ROOT")}/shared-scripts/postCase.js`);
+        newPostCase.postCase();
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
