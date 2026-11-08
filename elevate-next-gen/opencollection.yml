@@ -19,7 +19,9 @@ extensions:
     ignore:
       - node_modules
       - .git
+    presets:
+      request:
+        type: http
     scripts:
       additionalContextRoots:
-        - "//wsl.localhost/Debian/home/jason/debian-src/qa-api-collections"
-
+        - C:\Users\jason.ling\Documents\qa-api-collections

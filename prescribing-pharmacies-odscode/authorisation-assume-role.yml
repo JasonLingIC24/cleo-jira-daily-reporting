@@ -1,0 +1,19 @@
+info:
+  name: authorisation-assume-role
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/api/authorisation/roles/assume/{{ROLE-ID}}"
+  headers:
+    - name: Cookie
+      value: .eva-session-id={{EVA-SESSION-ID}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

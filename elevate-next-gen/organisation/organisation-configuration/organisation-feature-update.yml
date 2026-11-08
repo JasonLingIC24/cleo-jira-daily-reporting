@@ -13,7 +13,7 @@ http:
     type: json
     data: |
       {
-        "configKey": "featurePatientEventList",
+        "configKey": "featureCasesLive",
         "newValue": true,
         "oldValue": false
       }

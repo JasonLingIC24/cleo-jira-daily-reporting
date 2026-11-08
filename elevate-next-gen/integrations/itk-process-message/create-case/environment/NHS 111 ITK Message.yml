@@ -23,13 +23,13 @@ runtime:
         type: boolean
         data: "true"
     - name: destinationOdsCode
-      value: RKE
+      value: RWPTL
     - name: dosId
-      value: "2486013795"
+      value: "4761905231"
     - name: dispositionCode
-      value: EC003
+      value: DX05
     - name: sourceSystem
-      value: eConsult
+      value: nhs-111
       description: nhs-111, nhs-111-online, eConsult
   scripts:
     - type: before-request

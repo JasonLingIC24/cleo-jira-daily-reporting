@@ -1,0 +1,22 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE-URL}}/login"
+  body:
+    type: json
+    data: |-
+      {
+          "username": "marie.curie@evahealth.co.uk",
+          "password": "protectMe!"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
