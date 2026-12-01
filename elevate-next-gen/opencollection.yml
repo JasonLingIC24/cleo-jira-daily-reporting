@@ -24,4 +24,4 @@ extensions:
         type: http
     scripts:
       additionalContextRoots:
-        - C:\Users\jason.ling\Documents\qa-api-collections
+        - C:\Users\jason.ling\Documents\cleo-api-request-collections

@@ -9,6 +9,7 @@ http:
   headers:
     - name: Cookie
       value: .eva-session-id={{EVA-SESSION-ID}}
+      disabled: true
   body:
     type: json
     data: |

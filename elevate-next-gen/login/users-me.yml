@@ -17,12 +17,14 @@ runtime:
       code: |-
         //const orgName = "St Marys Hospital" //bru.getEnvVar("ORGANISATION-NAME");
         const roleName = bru.getEnvVar("ROLE-NAME");
-        const orgName = "PTL Patient Tracker List Service"
+        const orgName = "111 Contingency Test Org"
         // 111 Contingency Test Org
         // PTL Patient Tracker List Service
         // INTEGRATED CARE 24 LTD
         // POX HEALTH
         // St Mary's Hospital
+        // ST MARGARETS HEALTH CTR
+        // Smallpox Clinic
 
         const org = res.body.orgs.find(o => o.name === orgName);
 

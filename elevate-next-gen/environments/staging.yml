@@ -1,7 +1,7 @@
 name: staging
 variables:
   - name: BASE-URL
-    value: https://elevate-v26-20-0-api.elevate-stg.cleosystems.com
+    value: https://elevate-v26-25-1-api.elevate-stg.cleosystems.com
     description: ""
   - name: USER-ID
     value: 510e9db0-800c-4c79-b65e-1291078d9b28
@@ -19,19 +19,19 @@ variables:
     value: https://itk-itk6.elevate-stg.cleosystems.com:5000
     description: ""
   - name: ORGANISATION-ID
-    value: 707e91ed-f961-4778-9e28-7f0b5e1adc47
+    value: 54ced4bb-7aa2-4320-a982-6e20b6ae922f
     description: ""
   - name: ORGANISATION-NAME
     value: St Marys Hospital
     description: ""
   - name: ROLE-ID
-    value: 0b34b6c0-5cba-4468-9a0c-560a762accee
+    value: 5f223636-ebfa-41ea-9326-9e11cc845211
     description: ""
   - name: ROLE-NAME
     value: Eva Super Admin
     description: ""
   - name: COLLECTION-ROOT
-    value: C:\Users\jason.ling\Documents\qa-api-collections
+    value: C:\Users\jason.ling\Documents\cleo-api-request-collections
     description: ""
   - name: ODS-LOOKUP-CODE
     value: AQJL

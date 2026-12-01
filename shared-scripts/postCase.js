@@ -14,7 +14,7 @@ const postCase = () => {
       `${bru.getEnvVar("COLLECTION-ROOT")}/shared-payloads/${bru.getRequestVar("sourceSystem")}.xml`, "utf8");
 
     const sourcePatient = createPatient(
-      bru.getRequestVar("randomPatient"),
+      bru.getRequestVar("nhsNumber"),
       bru.getRequestVar("destinationOdsCode"),
       bru.getRequestVar("dosId"),
       bru.getRequestVar("dispositionCode")

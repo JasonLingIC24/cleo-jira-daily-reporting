@@ -2,25 +2,37 @@ name: gen-pw
 variables:
   - name: BASE-URL
     value: https://elevate-gen-pw-api.elevate-dev.cleosystems.com
+    description: ""
   - name: USER-ID
     value: 510e9db0-800c-4c79-b65e-1291078d9b28
+    description: ""
   - name: SERVICE-CATALOG-ID
     value: 42f5e597-7640-4266-8920-1ca4f32e77ad
+    description: ""
   - name: SERVICE-CATALOG-NAME
     value: "111"
+    description: ""
   - name: SERVICE-CATALOG-TYPE
     value: telephony
+    description: ""
   - name: ITK-GATEWAY-BASE-URL
     value: https://itk-itk6.elevate-dev.cleosystems.com:5000
+    description: ""
   - name: ORGANISATION-ID
     value: 65532b55-c4ea-4bdf-91dc-13b7f7fa3eb0
+    description: ""
   - name: ORGANISATION-NAME
     value: Smallpox Clinic
+    description: ""
   - name: ROLE-ID
     value: cf8b3ba3-3936-4978-9f4e-e1d99c136bdd
+    description: ""
   - name: ROLE-NAME
     value: Eva Super Admin
-  - name: SOURCE-FILE-PATH
-    value: C:\Users\jason.ling\OneDrive - Integrated Care 24 Ltd\Documents\bruno
+    description: ""
+  - name: COLLECTION-ROOT
+    value: C:\Users\jason.ling\Documents\cleo-api-request-collections
+    description: ""
   - name: BASE-PRIVATE-URL
     value: https://elevate-gen-pw-api.elevate-dev.cleosystems.com:8081
+    description: ""

@@ -18,18 +18,19 @@ http:
 
 runtime:
   variables:
-    - name: randomPatient
+    - name: nhsNumber
       value:
-        type: boolean
-        data: "true"
+        type: number
+        data: ""
     - name: destinationOdsCode
-      value: RWPTL
+      value: NVE61
     - name: dosId
-      value: "4761905231"
+      value: "2000111662"
+      description: 2516252310(111 contingency) 4761905212(ptl stg) 2516252312(ptl gen-pw)
     - name: dispositionCode
-      value: DX05
+      value: DX11
     - name: sourceSystem
-      value: nhs-111
+      value: nhs-111-online
       description: nhs-111, nhs-111-online, eConsult
   scripts:
     - type: before-request

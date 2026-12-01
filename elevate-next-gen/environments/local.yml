@@ -1,14 +1,15 @@
+name: local
 variables:
   - name: BASE-URL
     value: http://localhost:8080
   - name: USER-ID
     value: 510e9db0-800c-4c79-b65e-1291078d9b28
   - name: ROLE-ID
-    value: 34ddf729-e1e8-48d2-b350-36c793295c21
+    value: 38c82859-a764-4e73-bc4f-8fd6cbccbf4e
   - name: ROLE-NAME
     value: Eva Super Admin
   - name: ORGANISATION-ID
-    value: 33ffe3a0-da78-4b36-b46f-a23769f52253
+    value: 65532b55-c4ea-4bdf-91dc-13b7f7fa3eb0
   - name: ORGANISATION-NAME
     value: Smallpox Clinic
   - name: BASE-PRIVATE-URL
